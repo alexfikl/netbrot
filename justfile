@@ -8,12 +8,19 @@ _default:
 alias fmt: format
 
 [doc("Run all formatting scripts over the source code")]
-format: justfmt isort black rustfmt shfmt
+format: justfmt pyproject isort black rustfmt shfmt
 
 [doc("Run just --fmt over the justfile")]
 justfmt:
     just --unstable --fmt
     @echo -e "\e[1;32mjust --fmt clean!\e[0m"
+
+[doc('Run pyproject-fmt over the configuration')]
+pyproject:
+    {{ PYTHON }} -m pyproject_fmt \
+        --indent 4 --max-supported-python '3.15' \
+        pyproject.toml
+    @echo -e "\e[1;32mpyproject clean!\e[0m"
 
 [doc("Run ruff isort fixes over the source code")]
 isort:
