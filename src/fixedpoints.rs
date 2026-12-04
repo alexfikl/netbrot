@@ -150,11 +150,8 @@ fn is_unique_fixed_point(
     let is_smaller_period = divisors
         .iter()
         .any(|&j| netbrot_compose_fp(brot, z, j).norm() < 10.0 * eps);
-    if is_smaller_period {
-        return false;
-    }
 
-    true
+    !is_smaller_period
 }
 
 // }}}
