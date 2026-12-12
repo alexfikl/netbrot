@@ -346,7 +346,7 @@ def save_geometry(
 
     for i, mode in enumerate(modes):
         if nmodes is not None:
-            mode = resample(mode, nmodes)  # ruff:ignore[redefined-loop-name]
+            mode = resample(mode, nmodes)  # ruff:ignore[redefined-for-or-with-target]
         log.info("Computing geometry for exhibit %d with %d modes", i, mode.size)
 
         curve = curve_geometry(mode)
