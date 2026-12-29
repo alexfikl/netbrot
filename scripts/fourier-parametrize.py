@@ -114,7 +114,7 @@ class Curve:
 
     @cached_property
     def centroid(self) -> Scalar:
-        return integrate(self, 0.5 * dot(self.z, self.z) * self.normal) / self.area
+        return integrate(self, 0.5 * dot(self.z, self.z) * self.normal) / self.area  # ty: ignore[invalid-argument-type]
 
     @cached_property
     def centroid_distance(self) -> Array:
